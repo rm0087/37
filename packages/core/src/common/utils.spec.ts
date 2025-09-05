@@ -96,4 +96,9 @@ describe('isEmailAddressLike()', () => {
         expect(isEmailAddressLike('Abc.example.com')).toBe(false);
         expect(isEmailAddressLike('A@b@')).toBe(false);
     });
+
+    it('throws for very long strings', () => {
+        const longString = 'a'.repeat(1001);
+        expect(() => isEmailAddressLike(longString)).toThrow('Email address exceeds maximum length of 1000');
+    });
 });
